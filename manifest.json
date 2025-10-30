@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Obsidian Screenshot",
+  "version": "1.0",
+  "description": "Capture a screenshot and save to Obsidian.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "offscreen",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
