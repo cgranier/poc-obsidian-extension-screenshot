@@ -19,27 +19,3 @@ chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
     });
   }
 });
-
-// Keep offscreen document setup for other potential uses (e.g., resizing), but not for clipboard.
-let offscreenCreating;
-async function setupOffscreenDocument(path) {
-  const offscreenUrl = chrome.runtime.getURL(path);
-  const existingContexts = await chrome.runtime.getContexts({
-    contextTypes: ['OFFSCREEN_DOCUMENT'],
-    documentUrls: [offscreenUrl],
-  });
-
-  if (existingContexts.length === 0) {
-    if (offscreenCreating) {
-      await offscreenCreating;
-    } else {
-      offscreenCreating = chrome.offscreen.createDocument({
-        url: path,
-        reasons: ['BLOBS'], // Revert to BLOBS as clipboard is no longer handled here
-        justification: 'Resizing images for Obsidian notes',
-      });
-      await offscreenCreating;
-      offscreenCreating = null;
-    }
-  }
-}
